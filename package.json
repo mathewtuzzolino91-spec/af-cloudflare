@@ -1,0 +1,15 @@
+{
+  "name": "af-cloudflare",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "check": "node -e 'const d=require(\"./src/promos.json\");const ids=d.map(x=>x.id);console.log(\"total:\",d.length,\"unique:\",new Set(ids).size,\"active:\",d.filter(x=>x.active).length);'",
+    "deploy": "npx wrangler deploy"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

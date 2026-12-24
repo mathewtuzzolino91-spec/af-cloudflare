@@ -1,0 +1,18 @@
+[
+  {
+    "slug": "mofos-network",
+    "name": "Mofos Network",
+    "vertical": "NSFW",
+    "conversionFlow": "Pay per Sign-up",
+    "action": "Pay per Sign-up",
+    "targetUrl": "REPLACE_WITH_AFFILIATE_LINK"
+  },
+  {
+    "slug": "candy-ai-cpa",
+    "name": "Candy AI - CPA Offer",
+    "vertical": "AI / NSFW",
+    "conversionFlow": "Pay per Action",
+    "action": "Pay per Action",
+    "targetUrl": "REPLACE_WITH_AFFILIATE_LINK"
+  }
+]
