@@ -59,12 +59,13 @@ export default {
     if (url.pathname.startsWith("/go/")) {
       const slug = decodeURIComponent(url.pathname.slice(4)).trim();
       const list = Array.isArray(offers) ? offers : [];
-      const offer = list.find((o) => o?.slug === slug);
+      const offer = list.find((o) => o?.slug === slug || o?.id === slug || String(o?.id) === slug);
+      const dest = offer?.ctaUrl || offer?.targetUrl;
 
-      if (!offer || !isSafeHttpUrl(offer.targetUrl)) {
+      if (!offer || !isSafeHttpUrl(dest)) {
         return new Response("Offer not found", { status: 404 });
       }
-      return Response.redirect(offer.targetUrl, 302);
+      return Response.redirect(dest, 302);
     }
 
     const html = `<!doctype html><meta charset="utf-8"><title>Offers</title><h1>AdultForce Offers</h1><p><a href="/api/offers">View JSON Offers</a></p><p>Use <code>/go/&lt;slug&gt;</code> to redirect.</p>`;
