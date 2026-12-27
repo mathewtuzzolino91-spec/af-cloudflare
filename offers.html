@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offers Viewer</title>
+  <style>
+    body { margin: 0; font-family: sans-serif; background: #0f172a; color: #f8fafc; padding: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; max-width: 1100px; margin: 12px auto; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px; color: inherit; text-decoration: none; }
+    .card:hover { border-color: #38bdf8; }
+    .cta { margin-top: auto; text-align: center; background: #0284c7; color: #fff; padding: 10px; border-radius: 8px; font-weight: 600; }
+    .muted { color: #94a3b8; font-size: 0.85rem; word-break: break-word; }
+  </style>
+</head>
+<body>
+  <h1 style="max-width:1100px;margin:0 auto 6px;">Offers Viewer</h1>
+  <div id="status" class="muted" style="max-width:1100px;margin:0 auto 12px;">Loading...</div>
+  <main id="grid" class="grid"></main>
+  <script>
+    const API_URL = "https://af-cloudflare.matteotuzzo33.workers.dev/api/offers";
+    const ORIGIN = new URL(API_URL).origin;
+    const status = document.getElementById("status");
+    const grid = document.getElementById("grid");
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+
+    function buildUrl(o) {
+      return o.targetUrl || o.url || o.ctaUrl || o.destination || "";
+    }
+
+    (async () => {
+      try {
+        const res = await fetch(API_URL, { cache: "no-store" });
+        const data = await res.json();
+        const list = Array.isArray(data) ? data : (data.offers || data.data || []);
+        status.textContent = `Loaded ${list.length} offers`;
+        grid.innerHTML = list.map(o => {
+          const url = buildUrl(o);
+          const title = esc(o.title || o.name || "Untitled Offer");
+          const desc = esc(o.description || "");
+          if (!url) {
+            return `<div class="card"><strong>${title}</strong><div class="muted">${desc}</div><div class="muted">No URL field set</div></div>`;
+          }
+          return `<a class="card" href="${esc(url)}" target="_blank" rel="noopener noreferrer">
+            <strong>${title}</strong>
+            <div class="muted">${desc}</div>
+            <span class="cta">Open Offer</span>
+          </a>`;
+        }).join("");
+      } catch (e) {
+        status.textContent = "Fetch error: " + e.message;
+      }
+    })();
+  </script>
+</body>
+</html>
